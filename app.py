@@ -498,23 +498,6 @@ except Exception as exc:
     st.stop()
 
 df = pd.DataFrame(records)
-if not df.empty:
-    # Auditoria baseada nos registros brutos, antes de qualquer cálculo de ruas.
-    raw_september = df[df["Data"].dt.month == 9].copy()
-    raw_valid_september = raw_september[raw_september["OS"].apply(numeric_os).notna()]
-    with st.expander("🔎 Auditoria da contagem — origem dos números", expanded=True):
-        a1, a2, a3, a4, a5 = st.columns(5)
-        a1.metric("Registros recebidos", fmt(total_db))
-        a2.metric("Registros em 2026", fmt(len(df)))
-        a3.metric("Setembro/2026", fmt(len(raw_september)))
-        a4.metric("OS válidas em setembro", fmt(len(raw_valid_september)))
-        a5.metric("Sem OS numérica", fmt(len(raw_september) - len(raw_valid_september)))
-        st.caption("A auditoria considera a data de solicitação em 2026 e separa registros brutos de OS com número válido. O cálculo de ruas não altera essa contagem.")
-        if not raw_september.empty:
-            audit = raw_september[["OS", "Data", "Serviço", "Bairro", "Origem"]].copy()
-            audit["Data"] = audit["Data"].dt.strftime("%d/%m/%Y")
-            audit["Válida"] = audit["OS"].apply(numeric_os).notna()
-            st.dataframe(audit, use_container_width=True, hide_index=True)
 if df.empty:
     st.warning("Não foram encontradas ordens de serviço com data em 2026.")
     st.stop()
