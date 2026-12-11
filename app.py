@@ -42,23 +42,29 @@ ODS_NOMES = {
     "ODS 15": "Vida terrestre",
 }
 SERVICOS = {
+    # Classificação oficial: mantém exatamente os códigos do HTML.
     1: "1 - Capinação",
     2: "2 - Cata Bagulho",
-    3: "3 - Poda de Árvore",
-    4: "4 - Poda",
-    5: "5 - Recolha de Capinação",
+    3: "3 - Poda de Árvores",
+    4: "4 - Recolha de Capinação",
+    5: "5 - Descarte Irregular",
     6: "6 - Drenagem",
     7: "7 - Desassoreamento",
-    8: "8 - Limpeza de Boca de Lobo/Caixa de Leão",
-    9: "9 - Troca de Tampa/Reparo de Gradil",
+    8: "8 - Limpeza de Boca de Lobo / Boca de Leão",
+    9: "9 - Troca de Tampa / Reparo de Gradil",
     10: "10 - Tapa Buraco",
     11: "11 - Manutenção/Reparo em Vias",
     12: "12 - Nivelamento",
-    13: "13 - Remoção de Árvores",
-    14: "14 - Construção",
+    13: "13 - Construção",
+    14: "14 - Remoção de Árvores",
     15: "15 - Manutenção/Limpeza de Mobiliário Urbano",
-    22: "22 - Varrição",  # compatibilidade com cadastros antigos
-
+    16: "16 - Iluminação Pública",
+    17: "17 - Manutenção em Ponto de Ônibus",
+    18: "18 - Remoção de Ponto de Ônibus",
+    19: "19 - Caminhão Pipas",
+    20: "20 - Caiação",
+    21: "21 - Fiscalização",
+    22: "22 - Varrição de rua",
 }
 PALETA = ["#21633f", "#b7791f", "#3977a8", "#8a5aa6", "#d16b48",
           "#6b8e23", "#7b8794", "#c04c64", "#3d8b8b", "#9b7653"]
@@ -190,16 +196,31 @@ def service_canonical(value: Any) -> str:
         code = int(m.group(1))
         return SERVICOS.get(code, f"{code} - {m.group(2).strip()}")
     aliases = [
-        ("CATA BAGULHO", SERVICOS[2]), ("CAPINACAO", SERVICOS[1]),
-        ("VARRICAO", SERVICOS[22]), ("PODA DE ARVORE", SERVICOS[3]),
-        ("PODA", SERVICOS[3]), ("NIVELAMENTO", SERVICOS[12]),
-        ("DRENAGEM", SERVICOS[6]), ("DESASSOREAMENTO", SERVICOS[7]),
+        ("CATA BAGULHO", SERVICOS[2]),
+        ("CAPINACAO", SERVICOS[1]),
+        ("RECOLHA DE CAPINACAO", SERVICOS[4]),
+        ("DESCARTE IRREGULAR", SERVICOS[5]),
+        ("VARRICAO", SERVICOS[22]),
+        ("PODA DE ARVORE", SERVICOS[3]),
+        ("PODA", SERVICOS[3]),
+        ("REMOCAO DE ARVORE", SERVICOS[14]),
+        ("CONSTRUCAO", SERVICOS[13]),
+        ("NIVELAMENTO", SERVICOS[12]),
+        ("DRENAGEM", SERVICOS[6]),
+        ("DESASSOREAMENTO", SERVICOS[7]),
         ("LIMPEZA DE BOCA DE LOBO", SERVICOS[8]),
         ("LIMPEZA DE BOCA DE LEAO", SERVICOS[8]),
         ("TROCA DE TAMPA", SERVICOS[9]),
+        ("TAPA BURACO", SERVICOS[10]),
         ("MANUTENCAO REPARO EM VIAS", SERVICOS[11]),
         ("MANUTENCAO REPARO DE VIAS", SERVICOS[11]),
         ("MANUTENCAO LIMPEZA DE MOBILIARIO URBANO", SERVICOS[15]),
+        ("ILUMINACAO PUBLICA", SERVICOS[16]),
+        ("MANUTENCAO EM PONTO DE ONIBUS", SERVICOS[17]),
+        ("REMOCAO DE PONTO DE ONIBUS", SERVICOS[18]),
+        ("CAMINHAO PIPAS", SERVICOS[19]),
+        ("CAIACAO", SERVICOS[20]),
+        ("FISCALIZACAO", SERVICOS[21]),
     ]
     for needle, label in aliases:
         if needle in n:
